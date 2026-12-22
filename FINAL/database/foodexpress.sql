@@ -68,3 +68,20 @@ CREATE TABLE IF NOT EXISTS delivery_man (
     password VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS orders (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    customer_id INT NOT NULL,
+    restaurant_id INT NOT NULL,
+    delivery_man_id INT NULL,
+    items TEXT NOT NULL,
+    total_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    status VARCHAR(30) NOT NULL DEFAULT 'pending',
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_orders_customer
+        FOREIGN KEY (customer_id) REFERENCES customer(id),
+    CONSTRAINT fk_orders_restaurant
+        FOREIGN KEY (restaurant_id) REFERENCES restaurant_owner(id),
+    CONSTRAINT fk_orders_delivery_man
+        FOREIGN KEY (delivery_man_id) REFERENCES delivery_man(id)
+);
