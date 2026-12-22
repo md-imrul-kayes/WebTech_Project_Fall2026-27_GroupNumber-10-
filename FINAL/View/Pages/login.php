@@ -22,8 +22,8 @@
   <form id="loginForm" action="" method="post" novalidate onsubmit="return validateForm()">
 
     <p>
-      <label for="email">Username:</label><br>
-      <input type="text" id="email" name="email" placeholder="Enter your username" value="<?php echo h($formLogin); ?>">
+      <label for="email">Username / Email:</label><br>
+      <input type="text" id="email" name="email" placeholder="Enter your username or email" value="<?php echo h($formLogin); ?>">
       <span class="error"><?php echo $emailError; ?></span>
     </p>
 
